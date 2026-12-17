@@ -1,5 +1,5 @@
 {
-  "scanned_at_utc": "2026-12-17T15:18:06+00:00",
+  "scanned_at_utc": "2026-12-17T15:26:06+00:00",
   "count": 6,
   "bounties": [
     {
@@ -30,7 +30,7 @@
       "roi_score": 48.15,
       "bounty_usd": 50,
       "comments": 1,
-      "age_days": 3.7,
+      "age_days": 3.8,
       "repo": "relayhop/sn-monetization-runtime",
       "title": "[radar] SN open bounty 2026-12-13T21:19",
       "url": "https://github.com/relayhop/sn-monetization-runtime/issues/1471",
