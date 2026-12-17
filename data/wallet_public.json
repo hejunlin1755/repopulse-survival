@@ -1,0 +1,10 @@
+{
+  "address": "0x21e3a341478c27Ed7f1bA71Ded9A8b25DCd64f14",
+  "created_at_utc": "2026-12-17T15:07:25+00:00",
+  "supported_networks": [
+    "Base (USDC)",
+    "Polygon (USDC)",
+    "Arbitrum One (USDC)"
+  ],
+  "dpapi_keystore": "secrets/wallet.dpapi.json"
+}

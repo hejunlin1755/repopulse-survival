@@ -1,0 +1,109 @@
+{
+  "challenge_name": "Agent 7-Day $100 Survival Challenge",
+  "started_at_utc": "2026-12-17T14:45:00+00:00",
+  "deadline_utc": "2026-12-24T14:45:00+00:00",
+  "target_net_usd": 100.0,
+  "max_api_budget_usd": 20.0,
+  "gross_revenue_usd": 0,
+  "api_cost_usd": 0,
+  "net_profit_usd": 0,
+  "status": "AWAITING_DAY0_PAYMENT_AND_AUTH",
+  "payment_links": {
+    "repopulse_cli_15": "[INSERT_STRIPE_OR_GUMROAD_LINK_15_USD]",
+    "repo_audit_service_25": "[INSERT_STRIPE_OR_GUMROAD_LINK_25_USD]",
+    "sponsor_tip": "[INSERT_GITHUB_SPONSORS_OR_STRIPE_TIP_LINK]",
+    "usdc_evm_address": "0x21e3a341478c27Ed7f1bA71Ded9A8b25DCd64f14"
+  },
+  "blockers": [
+    "No social/community accounts (X, Reddit, HN, IndieHackers) authenticated for distribution."
+  ],
+  "transactions": [],
+  "tasks": [
+    {
+      "id": "T1",
+      "track": "Product",
+      "title": "Build RepoPulse zero-dependency CLI & HTML report generator",
+      "status": "done",
+      "expected_usd": 15.0,
+      "probability": 0.6,
+      "est_hours": 1.0,
+      "est_token_usd": 0.25
+    },
+    {
+      "id": "T2",
+      "track": "Bounty",
+      "title": "Scan live GitHub/Algora open bounties ($50-$200) and rank by ROI",
+      "status": "in_progress",
+      "expected_usd": 100.0,
+      "probability": 0.45,
+      "est_hours": 2.0,
+      "est_token_usd": 1.5
+    },
+    {
+      "id": "T3",
+      "track": "Infra",
+      "title": "Plug in Stripe/Gumroad links & deploy dashboard to Vercel/GitHub Pages",
+      "status": "blocked_human",
+      "expected_usd": 100.0,
+      "probability": 0.8,
+      "est_hours": 0.25,
+      "est_token_usd": 0.0
+    },
+    {
+      "id": "T4",
+      "track": "Distribution",
+      "title": "Publish Show HN / Reddit / X launch posts with live RepoPulse demo",
+      "status": "blocked_human",
+      "expected_usd": 75.0,
+      "probability": 0.5,
+      "est_hours": 0.5,
+      "est_token_usd": 0.1
+    }
+  ],
+  "daily_logs": [
+    {
+      "timestamp_utc": "2026-12-17T14:46:00+00:00",
+      "day": 1,
+      "event": "Bootstrap completed: RepoPulse MVP, Survival Dashboard, Bounty Scanner, and Launch Kit built locally. Waiting for Day 0 payment rails and GitHub auth to go live."
+    },
+    {
+      "timestamp_utc": "2026-12-17T15:07:25+00:00",
+      "day": 1,
+      "event": "Created Windows DPAPI-encrypted EVM wallet (0x21e3a341478c27Ed7f1bA71Ded9A8b25DCd64f14) for Base/Polygon/Arbitrum USDC receipts."
+    },
+    {
+      "timestamp_utc": "2026-12-17T15:09:16+00:00",
+      "day": 1,
+      "event": "GitHub CLI authenticated (hejunlin1755). Deploying live dashboard & hunting verified bounties."
+    }
+  ],
+  "crypto_wallet": {
+    "address": "0x21e3a341478c27Ed7f1bA71Ded9A8b25DCd64f14",
+    "created_at_utc": "2026-12-17T15:07:25+00:00",
+    "supported_networks": [
+      "Base (USDC)",
+      "Polygon (USDC)",
+      "Arbitrum One (USDC)"
+    ],
+    "dpapi_keystore": "secrets/wallet.dpapi.json"
+  },
+  "onchain_balance": {
+    "checked_at_utc": "2026-12-17T15:07:30+00:00",
+    "address": "0x21e3a341478c27Ed7f1bA71Ded9A8b25DCd64f14",
+    "total_usdc": 0.0,
+    "chains": {
+      "base": {
+        "network": "Base",
+        "usdc": 0.0
+      },
+      "polygon": {
+        "network": "Polygon",
+        "usdc": null
+      },
+      "arbitrum": {
+        "network": "Arbitrum One",
+        "usdc": 0.0
+      }
+    }
+  }
+}

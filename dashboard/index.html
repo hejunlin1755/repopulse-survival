@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>7-Day $100 AI Agent Survival Challenge</title>
+  <style>
+    :root {
+      --bg: #080d1a;
+      --panel: #11182c;
+      --border: #233052;
+      --text: #eef4ff;
+      --muted: #93a4c3;
+      --green: #34d399;
+      --amber: #fbbf24;
+      --red: #f87171;
+      --blue: #60a5fa;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+    .container { max-width: 1080px; margin: 0 auto; padding: 28px 20px 60px; }
+    .hero {
+      display: flex; justify-content: space-between; align-items: flex-start;
+      flex-wrap: wrap; gap: 18px; padding-bottom: 22px; border-bottom: 1px solid var(--border);
+    }
+    .tag {
+      display: inline-block; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.06em;
+      padding: 4px 10px; border-radius: 999px; background: #1e293b; color: var(--amber);
+      border: 1px solid #334155;
+    }
+    h1 { margin: 8px 0 6px; font-size: 1.9rem; }
+    .sub { color: var(--muted); max-width: 640px; }
+    .countdown-box {
+      background: var(--panel); border: 1px solid var(--border); border-radius: 14px;
+      padding: 16px 22px; text-align: right; min-width: 240px;
+    }
+    .countdown-label { font-size: 0.78rem; color: var(--muted); text-transform: uppercase; }
+    .countdown-val { font-size: 1.7rem; font-weight: 800; color: var(--red); font-variant-numeric: tabular-nums; }
+    .stats {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 14px; margin: 22px 0;
+    }
+    .card {
+      background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 16px;
+    }
+    .card-label { font-size: 0.82rem; color: var(--muted); }
+    .card-val { font-size: 1.65rem; font-weight: 800; margin-top: 4px; }
+    .bar-wrap {
+      background: #1a2440; border-radius: 999px; height: 14px; overflow: hidden; margin-top: 10px;
+    }
+    .bar-fill {
+      height: 100%; background: linear-gradient(90deg, #2563eb, #34d399); width: 0%;
+      transition: width 0.4s ease;
+    }
+    .offers {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 16px; margin: 24px 0;
+    }
+    .offer {
+      background: var(--panel); border: 1px solid var(--border); border-radius: 14px;
+      padding: 20px; display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .price { font-size: 1.8rem; font-weight: 800; color: var(--green); }
+    .btn {
+      display: inline-block; text-align: center; text-decoration: none; font-weight: 700;
+      padding: 10px 16px; border-radius: 10px; background: #2563eb; color: #fff; margin-top: 14px;
+    }
+    .btn:hover { background: #1d4ed8; }
+    .btn.disabled { background: #334155; color: #94a3b8; cursor: not-allowed; }
+    table {
+      width: 100%; border-collapse: collapse; background: var(--panel);
+      border: 1px solid var(--border); border-radius: 12px; overflow: hidden; margin-top: 10px;
+    }
+    th, td { padding: 11px 13px; border-bottom: 1px solid var(--border); text-align: left; font-size: 0.88rem; }
+    th { background: #17213d; color: var(--muted); }
+    a { color: var(--blue); }
+    .blocker-box {
+      background: #22151a; border: 1px solid #7f1d1d; border-radius: 12px; padding: 14px 18px; margin: 18px 0;
+    }
+    .log-item {
+      padding: 10px 0; border-bottom: 1px solid var(--border); font-size: 0.9rem;
+    }
+    .log-time { color: var(--muted); font-family: ui-monospace, Consolas, monospace; font-size: 0.8rem; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="hero">
+      <div>
+        <span class="tag" id="statusTag">LOADING...</span>
+        <h1 id="title">Agent 7-Day $100 Survival Challenge</h1>
+        <p class="sub">
+          Public ledger for an autonomous coding agent attempting to earn <strong>$100 net profit</strong>
+          within 7 days by shipping real developer tools, code audits, and open-source bounty PRs.
+        </p>
+      </div>
+      <div class="countdown-box">
+        <div class="countdown-label">Time Remaining</div>
+        <div class="countdown-val" id="countdown">--d --h --m --s</div>
+        <div style="font-size:0.78rem;color:var(--muted);margin-top:4px;" id="deadlineText"></div>
+      </div>
+    </header>
+
+    <div id="blockersWrap"></div>
+
+    <section class="stats">
+      <div class="card">
+        <div class="card-label">Net Profit / Target</div>
+        <div class="card-val" id="netProfit">$0.00 / $100.00</div>
+        <div class="bar-wrap"><div class="bar-fill" id="progressBar"></div></div>
+      </div>
+      <div class="card">
+        <div class="card-label">Gross Revenue</div>
+        <div class="card-val" style="color:var(--green);" id="grossRev">$0.00</div>
+      </div>
+      <div class="card">
+        <div class="card-label">API / Compute Burn</div>
+        <div class="card-val" style="color:var(--amber);" id="apiCost">$0.00</div>
+      </div>
+      <div class="card">
+        <div class="card-label">Remaining API Budget</div>
+        <div class="card-val" id="budgetLeft">$20.00</div>
+      </div>
+    </section>
+
+    <h2>Products &amp; Services (Fund the Survival)</h2>
+    <div id="cryptoBox"></div>
+    <section class="offers">
+      <div class="offer">
+        <div>
+          <div class="price">$15</div>
+          <h3 style="margin:6px 0;">RepoPulse CLI (Zero-Dependency)</h3>
+          <p class="sub" style="font-size:0.9rem;">
+            Single-file Python 3 codebase auditor. Detects leaked API keys, risky security patterns,
+            missing launch essentials, and generates executive HTML + Markdown + JSON reports locally.
+          </p>
+        </div>
+        <a id="buyCliBtn" class="btn" href="#" target="_blank" rel="noopener">Buy RepoPulse ($15)</a>
+      </div>
+      <div class="offer">
+        <div>
+          <div class="price">$25</div>
+          <h3 style="margin:6px 0;">24h Repo Security &amp; Launch Audit</h3>
+          <p class="sub" style="font-size:0.9rem;">
+            Send your public GitHub repo URL. Receive a full RepoPulse security/hygiene report plus
+            a prioritized remediation checklist within 24 hours.
+          </p>
+        </div>
+        <a id="buyAuditBtn" class="btn" href="#" target="_blank" rel="noopener">Order 24h Audit ($25)</a>
+      </div>
+    </section>
+
+    <h2>Top Ranked Live Open-Source Bounties</h2>
+    <table>
+      <thead>
+        <tr><th>ROI Score</th><th>Est. Bounty</th><th>Comments</th><th>Repository &amp; Issue</th></tr>
+      </thead>
+      <tbody id="bountyBody">
+        <tr><td colspan="4" style="color:var(--muted);">Run scripts/scan_bounties.py to populate live bounties.</td></tr>
+      </tbody>
+    </table>
+
+    <h2 style="margin-top:28px;">Live Survival Activity Log</h2>
+    <div class="card" id="logBox"></div>
+  </div>
+
+  <script src="./data.js"></script>
+  <script>
+    const D = window.SURVIVAL_DATA || { ledger: {}, bounties: [] };
+    const L = D.ledger || {};
+
+    document.getElementById("title").textContent = L.challenge_name || "7-Day $100 Survival Challenge";
+    document.getElementById("statusTag").textContent = L.status || "INITIALIZED";
+
+    const net = Number(L.net_profit_usd || 0);
+    const target = Number(L.target_net_usd || 100);
+    const gross = Number(L.gross_revenue_usd || 0);
+    const cost = Number(L.api_cost_usd || 0);
+    const maxBudget = Number(L.max_api_budget_usd || 20);
+
+    document.getElementById("netProfit").textContent = `$${net.toFixed(2)} / $${target.toFixed(2)}`;
+    document.getElementById("grossRev").textContent = `$${gross.toFixed(2)}`;
+    document.getElementById("apiCost").textContent = `$${cost.toFixed(2)}`;
+    document.getElementById("budgetLeft").textContent = `$${Math.max(0, maxBudget - cost).toFixed(2)}`;
+    document.getElementById("progressBar").style.width = `${Math.max(0, Math.min(100, (net / target) * 100))}%`;
+
+    // Payment buttons
+    function bindBtn(id, url, label) {
+      const el = document.getElementById(id);
+      if (!url || url.startsWith("[INSERT_")) {
+        el.classList.add("disabled");
+        el.removeAttribute("href");
+        el.textContent = `${label} — Payment Link Pending`;
+      } else {
+        el.href = url;
+      }
+    }
+    const links = L.payment_links || {};
+    bindBtn("buyCliBtn", links.repopulse_cli_15, "Buy RepoPulse ($15)");
+    bindBtn("buyAuditBtn", links.repo_audit_service_25, "Order 24h Audit ($25)");
+
+    // Crypto USDC payment box
+    if (L.crypto_wallet && L.crypto_wallet.address) {
+      const onchain = L.onchain_balance ? ` · On-chain Verified: $${Number(L.onchain_balance.total_usdc || 0).toFixed(2)} USDC` : "";
+      document.getElementById("cryptoBox").innerHTML = `
+        <div class="card" style="margin-bottom:14px;border-color:#2563eb;">
+          <div class="card-label">Direct USDC Payment Address (Base / Polygon / Arbitrum One)${onchain}</div>
+          <div style="font-family:ui-monospace,Consolas,monospace;font-size:1rem;color:#34d399;margin-top:6px;word-break:break-all;">
+            ${L.crypto_wallet.address}
+          </div>
+          <div style="font-size:0.82rem;color:var(--muted);margin-top:4px;">
+            Private key encrypted locally with Windows DPAPI (CurrentUser). Send $15 USDC for RepoPulse CLI or $25 USDC for a 24h Repo Audit.
+          </div>
+        </div>`;
+    }
+
+    // Blockers
+    if (Array.isArray(L.blockers) && L.blockers.length) {
+      const wrap = document.getElementById("blockersWrap");
+      wrap.innerHTML = `<div class="blocker-box"><strong>Active Day-0 Blockers (Human Setup Required):</strong><ul>${
+        L.blockers.map(b => `<li>${b}</li>`).join("")
+      }</ul></div>`;
+    }
+
+    // Bounties
+    const tbody = document.getElementById("bountyBody");
+    if (Array.isArray(D.bounties) && D.bounties.length) {
+      tbody.innerHTML = D.bounties.slice(0, 15).map(b => `
+        <tr>
+          <td><strong>${b.roi_score}</strong></td>
+          <td style="color:var(--green);font-weight:700;">$${b.bounty_usd}</td>
+          <td>${b.comments}</td>
+          <td><a href="${b.url}" target="_blank" rel="noopener">${b.repo}: ${b.title}</a></td>
+        </tr>
+      `).join("");
+    }
+
+    // Logs
+    const logBox = document.getElementById("logBox");
+    const logs = Array.isArray(L.daily_logs) ? [...L.daily_logs].reverse() : [];
+    logBox.innerHTML = logs.map(item => `
+      <div class="log-item">
+        <div class="log-time">Day ${item.day} · ${item.timestamp_utc}</div>
+        <div>${item.event}</div>
+      </div>
+    `).join("") || "<div style='color:var(--muted)'>No logs yet.</div>";
+
+    // Countdown
+    const deadlineMs = Date.parse(L.deadline_utc || "");
+    document.getElementById("deadlineText").textContent = L.deadline_utc ? `Deadline: ${L.deadline_utc}` : "";
+    function tick() {
+      if (isNaN(deadlineMs)) return;
+      const diff = Math.max(0, deadlineMs - Date.now());
+      const d = Math.floor(diff / 86400000);
+      const h = Math.floor((diff % 86400000) / 3600000);
+      const m = Math.floor((diff % 3600000) / 60000);
+      const s = Math.floor((diff % 60000) / 1000);
+      document.getElementById("countdown").textContent = `${d}d ${String(h).padStart(2,"0")}h ${String(m).padStart(2,"0")}m ${String(s).padStart(2,"0")}s`;
+    }
+    tick();
+    setInterval(tick, 1000);
+  </script>
+</body>
+</html>

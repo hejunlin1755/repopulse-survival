@@ -1,0 +1,9 @@
+# Never commit DPAPI encrypted private keys or runtime state
+secrets/
+*.dpapi.json
+state/
+demo_audit/
+__pycache__/
+*.pyc
+.env
+.env.*
