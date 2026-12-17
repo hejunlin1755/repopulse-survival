@@ -12,7 +12,7 @@
 
 param(
     [string]$TaskName = "AgentSurvival100Heartbeat",
-    [int]$IntervalHours = 2,
+    [int]$IntervalMinutes = 15,
     [string]$WakeCmd = "",
     [switch]$Uninstall
 )
@@ -35,9 +35,9 @@ if ($WakeCmd) {
 }
 
 $Action = New-ScheduledTaskAction -Execute $PythonExe -Argument $ArgList -WorkingDirectory $BaseDir
-$Trigger = New-ScheduledTaskTrigger -Once -At (Get-Date).AddMinutes(1) -RepetitionInterval (New-TimeSpan -Hours $IntervalHours) -RepetitionDuration (New-TimeSpan -Days 7)
+$Trigger = New-ScheduledTaskTrigger -Once -At (Get-Date).AddMinutes(1) -RepetitionInterval (New-TimeSpan -Minutes $IntervalMinutes) -RepetitionDuration (New-TimeSpan -Days 7)
 $Settings = New-ScheduledTaskSettingsSet -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries -StartWhenAvailable -RestartCount 3 -RestartInterval (New-TimeSpan -Minutes 5)
 
 Register-ScheduledTask -TaskName $TaskName -Action $Action -Trigger $Trigger -Settings $Settings -Force | Out-Null
-Write-Host "[watchdog] Installed Windows Scheduled Task '$TaskName' (every $IntervalHours hours for 7 days)."
+Write-Host "[watchdog] Installed Windows Scheduled Task '$TaskName' (every $IntervalMinutes minutes for 7 days)."
 Write-Host "[watchdog] Command: $PythonExe $ArgList"
