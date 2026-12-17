@@ -105,8 +105,8 @@ def mask_snippet(text: str) -> str:
     clean = text.strip()
     if len(clean) > 120:
         clean = clean[:117] + "..."
-    # Redact middle of long token-like substrings so reports never leak full secrets
-    return re.sub(r"([A-Za-z0-9_\-]{6})[A-Za-z0-9_\-]{12,}([A-Za-z0-9_\-]{4})", r"\1***REDACTED***\2", clean)
+    # Redact middle of long token-like substrings (18+ chars, e.g. 20-char AWS keys)
+    return re.sub(r"([A-Za-z0-9_\-]{4})[A-Za-z0-9_\-]{10,}([A-Za-z0-9_\-]{4})", r"\1***REDACTED***\2", clean)
 
 
 def scan_repository(target_dir: Path, project_name: str | None = None) -> Dict:

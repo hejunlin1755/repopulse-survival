@@ -30,8 +30,6 @@ import urllib.request
 from pathlib import Path
 from typing import Any, Dict
 
-from eth_account import Account
-
 BASE_DIR = Path(__file__).resolve().parent.parent
 SECRETS_DIR = BASE_DIR / "secrets"
 DATA_DIR = BASE_DIR / "data"
@@ -136,6 +134,7 @@ def dpapi_unprotect(ciphertext: bytes, entropy: bytes = b"AgentSurvival100-DPAPI
 
 
 def cmd_init(force: bool = False) -> int:
+    from eth_account import Account
     if DPAPI_FILE.exists() and not force:
         pub = json.loads(PUBLIC_FILE.read_text(encoding="utf-8"))
         print(f"[wallet_dpapi] Wallet already exists: {pub['address']} (use --force to overwrite)")
@@ -194,6 +193,7 @@ def cmd_init(force: bool = False) -> int:
 
 
 def cmd_verify() -> int:
+    from eth_account import Account
     if not DPAPI_FILE.exists():
         print("[wallet_dpapi] No DPAPI keystore found. Run `init` first.", file=sys.stderr)
         return 1
