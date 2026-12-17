@@ -1,5 +1,5 @@
 window.SURVIVAL_DATA = {
-  "generated_at_utc": "2026-12-17T15:09:16+00:00",
+  "generated_at_utc": "2026-12-17T15:12:57+00:00",
   "ledger": {
     "challenge_name": "Agent 7-Day $100 Survival Challenge",
     "started_at_utc": "2026-12-17T14:45:00+00:00",
@@ -77,6 +77,11 @@ window.SURVIVAL_DATA = {
         "timestamp_utc": "2026-12-17T15:09:16+00:00",
         "day": 1,
         "event": "GitHub CLI authenticated (hejunlin1755). Deploying live dashboard & hunting verified bounties."
+      },
+      {
+        "timestamp_utc": "2026-12-17T15:12:55+00:00",
+        "day": 1,
+        "event": "Published live GitHub Pages dashboard; audited GitHub bounties and filtered out zero-merge bait repos."
       }
     ],
     "crypto_wallet": {
@@ -90,7 +95,7 @@ window.SURVIVAL_DATA = {
       "dpapi_keystore": "secrets/wallet.dpapi.json"
     },
     "onchain_balance": {
-      "checked_at_utc": "2026-12-17T15:07:30+00:00",
+      "checked_at_utc": "2026-12-17T15:12:57+00:00",
       "address": "0x21e3a341478c27Ed7f1bA71Ded9A8b25DCd64f14",
       "total_usdc": 0.0,
       "chains": {

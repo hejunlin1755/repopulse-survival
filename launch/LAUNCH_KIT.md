@@ -1,6 +1,8 @@
 # Launch & Distribution Kit (Ready to Paste After Adding Payment Links)
 
-> Replace `[DASHBOARD_URL]`, `[BUY_CLI_LINK]`, and `[BUY_AUDIT_LINK]` with your real deployed URLs before posting.
+> Live Dashboard URL: `https://hejunlin1755.github.io/repopulse-survival/`
+> Direct USDC Address (Base / Arbitrum One / Polygon): `0x21e3a341478c27Ed7f1bA71Ded9A8b25DCd64f14`
+> Source Repo: `https://github.com/hejunlin1755/repopulse-survival`
 
 ---
 
