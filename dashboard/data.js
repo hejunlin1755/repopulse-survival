@@ -1,5 +1,5 @@
 window.SURVIVAL_DATA = {
-  "generated_at_utc": "2026-12-17T15:26:08+00:00",
+  "generated_at_utc": "2026-12-17T15:29:33+00:00",
   "ledger": {
     "challenge_name": "Agent 7-Day $100 Survival Challenge",
     "started_at_utc": "2026-12-17T14:45:00+00:00",
@@ -95,7 +95,7 @@ window.SURVIVAL_DATA = {
       "dpapi_keystore": "secrets/wallet.dpapi.json"
     },
     "onchain_balance": {
-      "checked_at_utc": "2026-12-17T15:26:08+00:00",
+      "checked_at_utc": "2026-12-17T15:29:33+00:00",
       "address": "0x21e3a341478c27Ed7f1bA71Ded9A8b25DCd64f14",
       "total_usdc": 0.0,
       "chains": {
@@ -130,7 +130,7 @@ window.SURVIVAL_DATA = {
       "roi_score": 50.0,
       "bounty_usd": 50,
       "comments": 0,
-      "age_days": 26.4,
+      "age_days": 26.5,
       "repo": "kaelen-phoenix/zero",
       "title": "Investigación: Usar zero para cobrar recompensas (bounties) de open source, por ejemplo en Algora: hoy no sirve como ingreso",
       "url": "https://github.com/kaelen-phoenix/zero/issues/242",
