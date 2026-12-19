@@ -1,5 +1,5 @@
 window.SURVIVAL_DATA = {
-  "generated_at_utc": "2026-12-19T14:38:48+00:00",
+  "generated_at_utc": "2026-12-19T18:50:04+00:00",
   "ledger": {
     "challenge_name": "Agent 7-Day $100 Survival Challenge",
     "started_at_utc": "2026-12-17T14:45:00+00:00",
@@ -95,7 +95,7 @@ window.SURVIVAL_DATA = {
       "dpapi_keystore": "secrets/wallet.dpapi.json"
     },
     "onchain_balance": {
-      "checked_at_utc": "2026-12-19T14:38:48+00:00",
+      "checked_at_utc": "2026-12-19T18:50:04+00:00",
       "address": "0x21e3a341478c27Ed7f1bA71Ded9A8b25DCd64f14",
       "total_usdc": 0.0,
       "chains": {
@@ -119,7 +119,7 @@ window.SURVIVAL_DATA = {
       "roi_score": 185.19,
       "bounty_usd": 250,
       "comments": 1,
-      "age_days": 20.2,
+      "age_days": 20.4,
       "repo": "agenticgigs/skills",
       "title": "Two source-verification examples for the gig index; optional $25 audit pilot",
       "url": "https://github.com/agenticgigs/skills/issues/12",
@@ -130,7 +130,7 @@ window.SURVIVAL_DATA = {
       "roi_score": 50.0,
       "bounty_usd": 50,
       "comments": 0,
-      "age_days": 28.4,
+      "age_days": 28.6,
       "repo": "kaelen-phoenix/zero",
       "title": "Investigación: Usar zero para cobrar recompensas (bounties) de open source, por ejemplo en Algora: hoy no sirve como ingreso",
       "url": "https://github.com/kaelen-phoenix/zero/issues/242",
@@ -143,7 +143,7 @@ window.SURVIVAL_DATA = {
       "roi_score": 48.15,
       "bounty_usd": 50,
       "comments": 1,
-      "age_days": 5.7,
+      "age_days": 5.9,
       "repo": "relayhop/sn-monetization-runtime",
       "title": "[radar] SN open bounty 2026-12-13T21:19",
       "url": "https://github.com/relayhop/sn-monetization-runtime/issues/1471",
@@ -158,7 +158,7 @@ window.SURVIVAL_DATA = {
       "roi_score": 48.15,
       "bounty_usd": 50,
       "comments": 1,
-      "age_days": 6.4,
+      "age_days": 6.5,
       "repo": "alfrexo95/bounty-bot",
       "title": "🪙 [Web3] BOUNTY: Audit the 402 challenge flow across all 6",
       "url": "https://github.com/alfrexo95/bounty-bot/issues/136",
@@ -166,6 +166,19 @@ window.SURVIVAL_DATA = {
       "labels": [
         "bounty",
         "web3"
+      ]
+    },
+    {
+      "roi_score": 38.24,
+      "bounty_usd": 50,
+      "comments": 2,
+      "age_days": 0.2,
+      "repo": "Ikalus1988/MisakaNet",
+      "title": "[Bounty] `files local path task` — answer 2 linked question(s)",
+      "url": "https://github.com/Ikalus1988/MisakaNet/issues/6865",
+      "created_at": "2026-12-19T12:51:03Z",
+      "labels": [
+        "bounty"
       ]
     }
   ]
