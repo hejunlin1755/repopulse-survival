@@ -93,7 +93,7 @@
     "dpapi_keystore": "secrets/wallet.dpapi.json"
   },
   "onchain_balance": {
-    "checked_at_utc": "2026-12-23T07:31:23+00:00",
+    "checked_at_utc": "2026-12-23T15:12:15+00:00",
     "address": "0x21e3a341478c27Ed7f1bA71Ded9A8b25DCd64f14",
     "total_usdc": 0.0,
     "chains": {
