@@ -7,7 +7,7 @@
   "gross_revenue_usd": 0,
   "api_cost_usd": 0,
   "net_profit_usd": 0,
-  "status": "AWAITING_DAY0_PAYMENT_AND_AUTH",
+  "status": "EXPIRED",
   "payment_links": {
     "repopulse_cli_15": "[INSERT_STRIPE_OR_GUMROAD_LINK_15_USD]",
     "repo_audit_service_25": "[INSERT_STRIPE_OR_GUMROAD_LINK_25_USD]",
@@ -93,7 +93,7 @@
     "dpapi_keystore": "secrets/wallet.dpapi.json"
   },
   "onchain_balance": {
-    "checked_at_utc": "2026-12-24T14:38:51+00:00",
+    "checked_at_utc": "2026-12-24T20:15:04+00:00",
     "address": "0x21e3a341478c27Ed7f1bA71Ded9A8b25DCd64f14",
     "total_usdc": 0.0,
     "chains": {
